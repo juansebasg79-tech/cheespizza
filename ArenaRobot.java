@@ -2,11 +2,11 @@
 import java.util.ArrayList;
 import java.util.Scanner;
 
-public class ArenaRobots {
+public class ArenaRobot {
 
     public static void main(String[] args) {
 
-        Scanner teclado = new Scanner(System.in);
+        Scanner sc = new Scanner(System.in);
 
         ArrayList<Robot> arena = new ArrayList<>();
         ArrayList<Robot> chatarra = new ArrayList<>();
@@ -14,14 +14,14 @@ public class ArenaRobots {
         int turnos = 0;
 
         System.out.print("Cuantos robots van a participar: ");
-        int cantidad = teclado.nextInt();
-        teclado.nextLine();
+        int cantidad = sc.nextInt();
+        sc.nextLine();
 
         while (cantidad < 2) {
             System.out.println("Deben participar minimo 2 robots.");
             System.out.print("Cuantos robots van a participar: ");
-            cantidad = teclado.nextInt();
-            teclado.nextLine();
+            cantidad = sc.nextInt();
+            sc.nextLine();
         }
 
         for (int i = 0; i < cantidad; i++) {
@@ -29,14 +29,14 @@ public class ArenaRobots {
             System.out.println("\nRobot " + (i + 1));
 
             System.out.print("Nombre: ");
-            String nombre = teclado.nextLine();
+            String nombre = sc.nextLine();
 
             System.out.print("Energia: ");
-            Integer energia = teclado.nextInt();
+            Integer energia = sc.nextInt();
 
             System.out.print("Ataque: ");
-            Integer ataque = teclado.nextInt();
-            teclado.nextLine();
+            Integer ataque = sc.nextInt();
+            sc.nextLine();
 
             Robot nuevo = new Robot(nombre, energia, ataque);
 
@@ -55,14 +55,14 @@ public class ArenaRobots {
             }
 
             System.out.print("Numero del robot que juega: ");
-            int posicionJugador = teclado.nextInt();
+            int posicionJugador = sc.nextInt();
 
             while (posicionJugador < 0 ||
                     posicionJugador >= arena.size()) {
 
                 System.out.println("Numero no valido.");
                 System.out.print("Numero del robot que juega: ");
-                posicionJugador = teclado.nextInt();
+                posicionJugador = sc.nextInt();
             }
 
             Robot jugador = arena.get(posicionJugador);
@@ -71,19 +71,19 @@ public class ArenaRobots {
             System.out.println("2. Reparar");
             System.out.print("Opcion: ");
 
-            int opcion = teclado.nextInt();
+            int opcion = sc.nextInt();
 
             if (opcion == 1) {
 
                 System.out.print("Numero del robot a atacar: ");
-                int posicionObjetivo = teclado.nextInt();
+                int posicionObjetivo = sc.nextInt();
 
                 while (posicionObjetivo < 0 ||
                         posicionObjetivo >= arena.size()) {
 
                     System.out.println("Numero no valido.");
                     System.out.print("Numero del robot a atacar: ");
-                    posicionObjetivo = teclado.nextInt();
+                    posicionObjetivo = sc.nextInt();
                 }
 
                 if (posicionJugador == posicionObjetivo) {
@@ -137,6 +137,6 @@ public class ArenaRobots {
 
         System.out.println("\nEl torneo duro " + turnos + " turnos.");
 
-        teclado.close();
+        sc.close();
     }
 }

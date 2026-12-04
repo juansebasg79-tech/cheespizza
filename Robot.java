@@ -16,9 +16,7 @@ public class Robot {
     public void atacar(Robot otro) {
         otro.energia = otro.energia - this.ataque;
 
-        System.out.println(nombre + " ataco a " + otro.nombre
-                + ", le hizo " + ataque + " de dano y lo dejo con "
-                + otro.energia + " de energia");
+        System.out.println(nombre + " ataco a " + otro.nombre + ", le hizo " + ataque + " de dano y lo dejo con " + otro.energia + " de energia");
     }
 
     public void reparar() {
@@ -26,18 +24,14 @@ public class Robot {
             energia = energia + 20;
             reparaciones--;
 
-            System.out.println(nombre + " se reparo: +20 de energia."
-                    + " Ahora tiene " + energia
-                    + " (le quedan " + reparaciones + " reparaciones)");
+        System.out.println(nombre + " se reparo: +20 de energia." + " Ahora tiene " + energia + " (le quedan " + reparaciones + " reparaciones)");
         } else {
-            System.out.println(nombre + " ya no tiene reparaciones disponibles");
+        System.out.println(nombre + " ya no tiene reparaciones disponibles");
         }
     }
 
     public void mostrarEstado() {
-        System.out.println(nombre + " | Energia: " + energia
-                + " | Ataque: " + ataque
-                + " | Reparaciones: " + reparaciones);
+        System.out.println(nombre + " | Energia: " + energia + " | Ataque: " + ataque + " | Reparaciones: " + reparaciones);
     }
 
     public boolean estaActivo() {
